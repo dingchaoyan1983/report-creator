@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "install:all": "pnpm install",
-    "build": "turbo run build"
+    "build:lib": "turbo run build",
+    "dev": "turbo run bv-pdf-creator#dev",
+    "build": "turbo run bv-pdf-creator#build:prod"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",

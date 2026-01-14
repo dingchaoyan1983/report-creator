@@ -1,11 +1,41 @@
 {
   "name": "bv-pdf-creator",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "cross-env NODE_ENV=development webpack serve --config webpack.config.js",
+    "build:prod": "cross-env NODE_ENV=production webpack --config webpack.config.js",
+    "preview": "cross-env NODE_ENV=production webpack serve --config webpack.config.js"
   },
-  "author": "",
-  "license": "ISC"
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@pdfme/ui": "workspace:*",
+    "@pdfme/common": "workspace:*",
+    "@headlessui/react": "^2.2.0",
+    "react-toastify": "^11.0.3",
+    "@pdfme/schemas": "workspace:*",
+    "signature_pad": "^4.1.6",
+    "@pdfme/generator": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "chalk": "^4.1.2",
+    "cross-env": "^7.0.3",
+    "css-loader": "^6.8.1",
+    "fork-ts-checker-webpack-plugin": "^9.1.0",
+    "html-webpack-plugin": "^5.6.0",
+    "less": "^4.2.0",
+    "less-loader": "^11.1.4",
+    "mini-css-extract-plugin": "^2.7.6",
+    "progress-bar-webpack-plugin": "^2.1.0",
+    "qiankun-module-federation-plugin": "^1.0.0",
+    "style-loader": "^3.3.3",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  }
 }

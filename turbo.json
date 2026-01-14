@@ -12,11 +12,11 @@
       ],
       "cache": true
     },
-    "@bureauveritas/designer#build:prod": {
+    "bv-pdf-creator#build:prod": {
       "dependsOn": ["build"],
       "cache": true
     },
-    "@bureauveritas/designer#start": {
+    "bv-pdf-creator#dev": {
       "dependsOn": ["build"],
       "cache": false
     }
