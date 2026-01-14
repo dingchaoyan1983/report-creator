@@ -1,6 +1,4 @@
-import styles from './App.module.less'
-import { Button } from "./Button";
-import DesignerApp from "./Designer";
+import DesignerApp from "./PdfMe/Designer";
 
 function App() {
   return (
