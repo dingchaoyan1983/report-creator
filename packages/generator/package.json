@@ -54,11 +54,12 @@
   "devDependencies": {
     "@pdfme/common": "*",
     "@pdfme/converter": "*",
-    "@pdfme/schemas": "*"
+    "@pdfme/schemas": "*",
+    "@types/fontkit": "^2.0.8"
   },
   "peerDependencies": {
-    "@pdfme/common": "latest",
-    "@pdfme/schemas": "latest"
+    "@pdfme/common": "*",
+    "@pdfme/schemas": "*"
   },
   "jest": {
     "resolver": "ts-jest-resolver",
