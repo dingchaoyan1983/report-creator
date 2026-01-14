@@ -1,0 +1,24 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "lib/**",
+        "dist/**",
+        "esm/**"
+      ],
+      "cache": true
+    },
+    "@bureauveritas/designer#build:prod": {
+      "dependsOn": ["build"],
+      "cache": true
+    },
+    "@bureauveritas/designer#start": {
+      "dependsOn": ["build"],
+      "cache": false
+    }
+  }
+}
