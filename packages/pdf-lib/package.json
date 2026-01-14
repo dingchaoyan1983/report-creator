@@ -34,7 +34,7 @@
     ".": {
       "import": {
         "node": "./dist/node/index.js",
-        "default": "./dist/esmrc/index.js"
+        "default": "./dist/esm/index.js"
       },
       "require": "./dist/cjs/index.js",
       "types": "./dist/types/index.d.ts"

@@ -1,5 +1,7 @@
 import * as fontkit from 'fontkit';
 import type { Font as FontKitFont } from 'fontkit';
+// Keep Buffer import for TypeScript compatibility, but we'll use Uint8Array for browser support
+import type { Buffer } from 'buffer';
 import {
   b64toUint8Array,
   mm2pt,
@@ -10,7 +12,7 @@ import {
   getDefaultFont,
   DEFAULT_FONT_NAME,
 } from '@pdfme/common';
-import { Buffer } from 'buffer';
+
 import type { TextSchema, FontWidthCalcValues } from './types.js';
 import {
   DEFAULT_FONT_SIZE,
@@ -128,14 +130,15 @@ export const getFontKitFont = async (
       : b64toUint8Array(fontData);
   }
 
-  // Convert fontData to Buffer if it's not already a Buffer
-  let fontDataBuffer: Buffer;
-  if (fontData instanceof Buffer) {
-    fontDataBuffer = fontData;
+  // Convert fontData to Uint8Array if it's not already a Uint8Array
+  let fontDataUint8: Uint8Array;
+  if (fontData instanceof Uint8Array) {
+    fontDataUint8 = fontData;
   } else {
-    fontDataBuffer = Buffer.from(fontData as ArrayBufferLike);
+    fontDataUint8 = new Uint8Array(fontData as ArrayBufferLike);
   }
-  const fontKitFont = fontkit.create(fontDataBuffer) as fontkit.Font;
+  // Cast to Buffer for TypeScript compatibility, but it's actually a Uint8Array
+  const fontKitFont = fontkit.create(fontDataUint8 as unknown as Buffer) as fontkit.Font;
   _cache.set(cacheKey, fontKitFont);
 
   return fontKitFont;
