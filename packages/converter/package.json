@@ -21,15 +21,15 @@
   "bugs": {
     "url": "https://github.com/pdfme/pdfme/issues"
   },
-  "main": "dist/cjs/src/index.js",
-  "module": "dist/esm/src/index.js",
-  "types": "dist/types/src/index.node.d.ts",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.node.d.ts",
   "exports": {
     ".": {
-      "browser": "./dist/esm/src/index.browser.js",
-      "node": "./dist/cjs/src/index.node.js",
-      "default": "./dist/esm/src/index.browser.js",
-      "types": "./dist/types/src/index.node.d.ts"
+      "browser": "./dist/esm/index.browser.js",
+      "node": "./dist/cjs/index.node.js",
+      "default": "./dist/esm/index.browser.js",
+      "types": "./dist/types/index.node.d.ts"
     }
   },
   "scripts": {
@@ -44,12 +44,11 @@
     "prettier": "prettier --write 'src/**/*.ts'"
   },
   "dependencies": {
-    "@pdfme/common": "*",
-    "@pdfme/pdf-lib": "*",
+    "@pdfme/common": "workspace:*",
+    "@pdfme/pdf-lib": "workspace:*",
     "pdfjs-dist": "^3.11.174"
   },
   "devDependencies": {
-    "@pdfme/generator": "*",
     "@types/estree": "^1.0.6",
     "canvas": "^2.11.2"
   },

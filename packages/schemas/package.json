@@ -21,25 +21,25 @@
   "bugs": {
     "url": "https://github.com/pdfme/pdfme/issues"
   },
-  "main": "dist/cjs/src/index.js",
-  "module": "dist/esm/src/index.js",
-  "types": "dist/types/src/index.d.ts",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
   "exports": {
     ".": {
       "import": {
-        "node": "./dist/node/src/index.js",
-        "default": "./dist/esm/src/index.js"
+        "node": "./dist/node/index.js",
+        "default": "./dist/esm/index.js"
       },
-      "require": "./dist/cjs/src/index.js",
-      "types": "./dist/types/src/index.d.ts"
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/types/index.d.ts"
     },
     "./utils": {
       "import": {
-        "node": "./dist/node/src/utils.js",
-        "default": "./dist/esm/src/utils.js"
+        "node": "./dist/node/utils.js",
+        "default": "./dist/esm/utils.js"
       },
-      "require": "./dist/cjs/src/utils.js",
-      "types": "./dist/types/src/utils.d.ts"
+      "require": "./dist/cjs/utils.js",
+      "types": "./dist/types/utils.d.ts"
     }
   },
   "scripts": {
@@ -56,7 +56,7 @@
   },
   "dependencies": {
     "csstype": "^3.2.3",
-    "@pdfme/pdf-lib": "*",
+    "@pdfme/pdf-lib": "workspace:*",
     "air-datepicker": "^3.6.0",
     "bwip-js": "^4.7.0",
     "date-fns": "^4.1.0",
@@ -65,7 +65,7 @@
   },
   "devDependencies": {
     "@types/react": "^17.0.52",
-    "@pdfme/common": "*",
+    "@pdfme/common": "workspace:*",
     "@types/bwip-js": "^3.2.1",
     "@types/fontkit": "^2.0.8",
     "@types/pngjs": "^6.0.2",
@@ -73,7 +73,7 @@
     "pngjs": "^7.0.0"
   },
   "peerDependencies": {
-    "@pdfme/common": "*"
+    "@pdfme/common": "workspace:*"
   },
   "jest": {
     "resolver": "ts-jest-resolver",
