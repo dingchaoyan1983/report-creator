@@ -1,9 +1,9 @@
-import DesignerApp from "./PdfMe/Designer";
-
+import PdfMeDesigner from "./PdfMe/Designer";
+import ActiveReportDesigner from "./ActiveReport/Designer";
 function App() {
   return (
     <>
-      <DesignerApp />
+      <ActiveReportDesigner  />
     </>
   )
 }

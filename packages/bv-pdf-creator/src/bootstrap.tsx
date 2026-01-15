@@ -1,24 +1,32 @@
 import './public-path'
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import ReactDOM from 'react-dom'
 import App from '@/App'
 import '@/index.css'
+import router from "@/router";
+import {
+  RouterProvider,
+} from "react-router-dom";
 
-let root: ReactDOM.Root | null = null
+let rootDom: Element | null = null
 
 function render(props: any = {}) {
   const { container } = props
-  const dom = container ? container.querySelector('#root') : document.querySelector('#root')
-  
-  if (!root) {
-    root = ReactDOM.createRoot(dom!)
-  }
-  
-  root.render(
+  rootDom = container ? container.querySelector('#root') : document.querySelector('#root')
+  ReactDOM.render((
     <React.StrictMode>
-      <App />
+      <RouterProvider router={router} />
     </React.StrictMode>
-  )
+  ), rootDom)
+  // if (!root) {
+  //   root = ReactDOM.createRoot(dom!)
+  // }
+  
+  // root.render(
+  //   <React.StrictMode>
+  //     <RouterProvider router={router} />
+  //   </React.StrictMode>
+  // )
 }
 
 if (!(window as any).__POWERED_BY_QIANKUN__) {
@@ -36,8 +44,11 @@ export async function mount(props: any) {
 
 export async function unmount(props: any) {
   console.log('[subapp1] unmount', props)
-  if (root) {
-    root.unmount()
-    root = null
+  if (rootDom) {
+    ReactDOM.unmountComponentAtNode(rootDom)
   }
+  // if (root) {
+  //   root.unmount()
+  //   root = null
+  // }
 }

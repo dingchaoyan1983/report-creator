@@ -8,6 +8,16 @@ declare module '*.module.css' {
   export default classes
 }
 
+declare module '*.ssjson' {
+  const data: Record<string, any>
+  export default data
+}
+
+declare module '*.ttf' {
+  const data: any
+  export default data
+}
+
 
 interface Window {
   __POWERED_BY_QIANKUN__: boolean,

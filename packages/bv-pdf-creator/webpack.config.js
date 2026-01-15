@@ -6,7 +6,6 @@ const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin')
 const ProgressBarPlugin = require("progress-bar-webpack-plugin");
 const chalk = require("chalk")
 const packageJson = require("./package.json")
-
 const isProduction = process.env.NODE_ENV === 'production'
 
 module.exports = {
@@ -14,6 +13,7 @@ module.exports = {
   entry: {
     app: "./src/main.tsx"
   },
+  devtool: isProduction ? 'source-map' : 'inline-source-map',
   output: {
     clean: true,
     path: path.resolve(__dirname, 'dist'),
@@ -86,6 +86,10 @@ module.exports = {
             }
           }
         ]
+      },
+      {
+        test: /\.ssjson$/,
+        type: 'json'
       }
     ]
   },
