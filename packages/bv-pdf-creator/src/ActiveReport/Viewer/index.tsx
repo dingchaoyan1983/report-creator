@@ -1,5 +1,5 @@
 import { Viewer as ActiveReportsViewer } from "@mescius/activereportsjs-react";
-
+import React, { useEffect } from 'react';
 import "@mescius/activereportsjs/styles/ar-js-ui.css";
 import "@mescius/activereportsjs/styles/ar-js-viewer.css";
 import "@mescius/activereportsjs/pdfexport";
@@ -9,16 +9,32 @@ import "@mescius/activereportsjs/xlsxexport";
 import "@mescius/activereportsjs/xlsxadvexport";
 import { FontStore } from "@mescius/activereportsjs/core";
 import styles from "./index.module.less";
-// import { exportPdf } from "./exports";
 
 const availableExports = ["pdf"];
+const reportUrl = "tijianbaogao.rdlx-json"
 
 export default function Viewer() {
-  // exportPdf();
+  const viewerRef = React.useRef<ActiveReportsViewer>(null);
+  useEffect(() => {
+    const exportPdf = async () => {
+      const pdf = await viewerRef.current?.Viewer?.export("pdf", {  });
+
+      return pdf?.data;
+    }
+    window.reportReady = false;
+    window.exportPdf = exportPdf;
+  }, []);
+
+  useEffect(() => {
+    viewerRef.current?.Viewer.documentLoaded.register((event) => {
+      window.reportReady = true;
+    });
+  }, [])
   return (
     <div className={styles.ViewerRoot}>
       <ActiveReportsViewer
-        report={{ Uri: '/Frontstore.json' }}
+        ref={viewerRef}
+        report={{ Uri: `/${reportUrl}` }}
         availableExports={availableExports}
       />
     </div>

@@ -11,7 +11,6 @@ const getBarcodeCacheKey = (schema: BarcodeSchema, value: string) => {
 export const pdfRender = async (arg: PDFRenderProps<BarcodeSchema>) => {
   const { value, schema, pdfDoc, page, _cache } = arg;
   if (!validateBarcodeInput(schema.type, value)) return;
-
   const inputBarcodeCacheKey = getBarcodeCacheKey(schema, value);
   let image = _cache.get(inputBarcodeCacheKey) as PDFImage | undefined;
   if (!image) {

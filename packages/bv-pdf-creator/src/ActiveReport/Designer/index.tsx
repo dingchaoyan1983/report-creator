@@ -4,6 +4,8 @@ import "@mescius/activereportsjs/styles/ar-js-ui.css";
 import "@mescius/activereportsjs/styles/ar-js-designer.css";
 import styles from "./index.module.less";
 
+const reportUrl = "tijianbaogao.rdlx-json"
+
 const DesignerWrapper = (props: DesignerWrapperProps) => {
   const counter = React.useRef(0);
   const designRef = React.useRef<Designer>(null);
@@ -30,9 +32,10 @@ const DesignerWrapper = (props: DesignerWrapperProps) => {
     // });
   }, [props.reportUri, reportStorage]);
   
+
   return (
     <div className={styles.DesignerRoot}>
-        <Designer {...props} onSaveAs={onSaveAs} ref={designRef} onSave={onSave } report={{ id: "/FrontStore.json", displayName: "my report" }}/>
+        <Designer {...props} onSaveAs={onSaveAs} ref={designRef} onSave={onSave } report={{ id: `/${reportUrl}`, displayName: "my report" }}/>
     </div>
   );
 };

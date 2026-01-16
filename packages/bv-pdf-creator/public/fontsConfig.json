@@ -113,24 +113,42 @@
 			"weight": "400",
 			"style": "normal",
 			"source": "/Fonts/Arial/arial.ttf"
-		  },
-		  {
+		},
+		{
 			"name": "Arial",
 			"weight": "400",
 			"style": "italic",
 			"source": "/Fonts/Arial/ariali.ttf"
-		  },
-		  {
+		},
+		{
 			"name": "Arial",
 			"weight": "700",
 			"style": "normal",
 			"source": "/Fonts/Arial/arialbd.ttf"
-		  },
-		  {
+		},
+		{
 			"name": "Arial",
 			"weight": "700",
 			"style": "italic",
 			"source": "/Fonts/Arial/arialbi.ttf"
-		  }	  
+		},
+		{
+			"name": "Calibri",
+			"weight": "100",
+			"style": "normal",
+			"source": "/Fonts/CALIBRI/CALIBRI.ttf"
+		},
+		{
+			"name": "Calibri",
+			"weight": "600",
+			"style": "bold",
+			"source": "/Fonts/CALIBRI/CALIBRIB.ttf"
+		},
+		{
+			"name": "Calibri",
+			"weight": "100",
+			"style": "italic",
+			"source": "/Fonts/CALIBRI/CALIBRII.ttf"
+		}
 	]
 }
