@@ -4,7 +4,7 @@ import "@mescius/activereportsjs/styles/ar-js-ui.css";
 import "@mescius/activereportsjs/styles/ar-js-designer.css";
 import styles from "./index.module.less";
 
-const reportUrl = "tijianbaogao.rdlx-json"
+const reportUrl = "Frontstore.json"
 
 const DesignerWrapper = (props: DesignerWrapperProps) => {
   const counter = React.useRef(0);

@@ -1187,7 +1187,7 @@
             "DataSourceReference": "",
             "ConnectionProperties": {
                 "DataProvider": "JSON",
-                "ConnectString": "endpoint=/UberDrives.json",
+                "ConnectString": "endpoint=/api/reportData",
                 "IntegratedSecurity": false,
                 "Prompt": "",
                 "Collation": "",

@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "cross-env NODE_ENV=development webpack serve --config webpack.config.js",
-    "build:prod": "cross-env NODE_ENV=production webpack --config webpack.config.js",
+    "start": "cross-env NODE_ENV=development webpack serve --config webpack.config.js",
+    "start:pdf": "cross-env NODE_ENV=development webpack serve --config webpack.config.pdf.js",
+    "build:prod": "cross-env NODE_ENV=development webpack --config webpack.config.js",
+    "build:pdf": "cross-env NODE_ENV=development webpack --config webpack.config.pdf.js",
     "preview": "cross-env NODE_ENV=production webpack serve --config webpack.config.js"
   },
   "dependencies": {

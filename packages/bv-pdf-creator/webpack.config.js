@@ -7,16 +7,17 @@ const ProgressBarPlugin = require("progress-bar-webpack-plugin");
 const chalk = require("chalk")
 const packageJson = require("./package.json")
 const isProduction = process.env.NODE_ENV === 'production'
+const uberDrivers = require('./public/UberDrives.json')
 
 module.exports = {
   mode: isProduction ? 'production' : 'development',
   entry: {
-    app: "./src/main.tsx"
+    app: "./src/main.tsx",
   },
   devtool: isProduction ? 'source-map' : 'inline-source-map',
   output: {
     clean: true,
-    path: path.resolve(__dirname, 'dist'),
+    path: path.resolve(__dirname, 'dist', "web"),
     filename: '[name].[contenthash:8].js',
     library: `${packageJson.name}-[name]`,
     libraryTarget: 'umd',
@@ -119,6 +120,22 @@ module.exports = {
     historyApiFallback: true,
     headers: {
       'Access-Control-Allow-Origin': '*'
+    },
+    setupMiddlewares: (middlewares, devServer) => {
+      // 拦截 API 请求
+      devServer.app.get('/api/reportData', (req, res) => {
+        setTimeout(() => {
+          res.json(uberDrivers);
+        }, 10000)
+      });
+
+      // 拦截所有请求进行日志记录
+      devServer.app.use((req, res, next) => {
+        console.log(`${new Date().toISOString()} - ${req.method} ${req.url}`);
+        next();
+      });
+
+      return middlewares;
     }
   },
   watchOptions: {

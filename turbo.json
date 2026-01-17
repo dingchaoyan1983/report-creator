@@ -16,7 +16,7 @@
       "dependsOn": ["build"],
       "cache": true
     },
-    "bv-pdf-creator#dev": {
+    "bv-pdf-creator#start": {
       "dependsOn": ["build"],
       "cache": false
     }

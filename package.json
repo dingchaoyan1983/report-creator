@@ -5,8 +5,10 @@
   "scripts": {
     "install:all": "pnpm install",
     "build:lib": "turbo run build",
-    "dev": "turbo run bv-pdf-creator#dev",
-    "build": "turbo run bv-pdf-creator#build:prod"
+    "start": "turbo run bv-pdf-creator#start",
+    "start:pdf": "pnpm --filter bv-pdf-creator run start:pdf",
+    "build": "turbo run bv-pdf-creator#build:prod",
+    "build:pdf": "pnpm --filter bv-pdf-creator run build:pdf"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",

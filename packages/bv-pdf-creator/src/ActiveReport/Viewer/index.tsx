@@ -3,15 +3,15 @@ import React, { useEffect } from 'react';
 import "@mescius/activereportsjs/styles/ar-js-ui.css";
 import "@mescius/activereportsjs/styles/ar-js-viewer.css";
 import "@mescius/activereportsjs/pdfexport";
-import "@mescius/activereportsjs/htmlexport";
-import "@mescius/activereportsjs/tabulardataexport";
-import "@mescius/activereportsjs/xlsxexport";
-import "@mescius/activereportsjs/xlsxadvexport";
+// import "@mescius/activereportsjs/htmlexport";
+// import "@mescius/activereportsjs/tabulardataexport";
+// import "@mescius/activereportsjs/xlsxexport";
+// import "@mescius/activereportsjs/xlsxadvexport";
 import { FontStore } from "@mescius/activereportsjs/core";
 import styles from "./index.module.less";
 
 const availableExports = ["pdf"];
-const reportUrl = "tijianbaogao.rdlx-json"
+const reportUrl = "Frontstore.json"
 
 export default function Viewer() {
   const viewerRef = React.useRef<ActiveReportsViewer>(null);
@@ -27,6 +27,7 @@ export default function Viewer() {
 
   useEffect(() => {
     viewerRef.current?.Viewer.documentLoaded.register((event) => {
+      console.log("report loaded");
       window.reportReady = true;
     });
   }, [])
